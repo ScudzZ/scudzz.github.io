@@ -82,6 +82,9 @@
   .results{list-style:none;display:grid;gap:8px;margin-bottom:32px;font-size:18px}
   .results li::before{content:"->";font-family:var(--mono);margin-right:12px}
   .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .tool-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+  .tool-row .mono{margin-right:6px}
+  .chip{padding:7px 14px;border-radius:999px;font-size:14px}
   .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px;aspect-ratio:1}
   .mosaic .tile:nth-child(2),.mosaic .tile:nth-child(4){translate:0 28px}
 
@@ -152,6 +155,9 @@
   .about ul{list-style:none;margin-top:12px}
   .about li{padding:14px 0;border-bottom:1px solid var(--line)}
   .about li:last-child{border:0}
+  .about .tools-h{margin-top:28px}
+  .about .tools li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .about .tools li .soft{font-size:15px}
   .close{overflow:hidden}
   .close > div{min-width:0;width:100%}
   .close .big{white-space:nowrap;font-weight:500;font-size:clamp(72px,13vw,220px);line-height:1;letter-spacing:-.05em;margin-bottom:48px}
@@ -232,7 +238,7 @@
   <section class="hero" id="top" data-bg="#F2EFE8" data-ink="#141412" data-orbs="#FF5A4E,#F5C84C,#6F7CFF">
     <div class="wrap">
       <div>
-        <p class="kicker glass mono"><span class="dot" aria-hidden="true"></span>graphic designer ☞ open for projects</p>
+        <p class="kicker glass mono"><span class="dot" aria-hidden="true"></span>graphic designer &amp; photographer ☞ open for projects</p>
         <h1 id="headline">Brands, feeds and photos with personality.</h1>
         <ul class="results">
           <li>logos, mascots and packaging for local brands</li>
@@ -242,6 +248,10 @@
         <div class="actions">
           <a class="btn btn--solid mag" href="#work">see work</a>
           <a class="btn mag" href="mailto:satria.bayu1@gmail.com">say hello</a>
+        </div>
+        <div class="tool-row" aria-label="Tools I use">
+          <span class="mono soft">tools</span>
+          <span class="chip glass">Illustrator</span><span class="chip glass">Photoshop</span><span class="chip glass">Lightroom</span><span class="chip glass">Camera</span>
         </div>
       </div>
       <div class="mosaic">
@@ -482,13 +492,20 @@
       <div>
         <h2 id="about-h" style="margin-bottom:32px">About me</h2>
         <!-- EDIT: your own story -->
-        <p class="lead">I'm a graphic designer who helps local brands look as good as what they sell, from the first logo to the posts people scroll past every day.</p>
+        <p class="lead">I'm a graphic designer based on Yogyakarta Indonesia who helps local brands look as good as what they sell, from the first logo to the posts people scroll past every day.</p>
       </div>
       <div class="card glass">
         <p class="mono soft">what I do</p>
         <ul>
           <li>Logo &amp; brand identity</li><li>Mascot design</li><li>Packaging</li>
           <li>Social media design</li><li>Event &amp; print</li><li>Event &amp; product photography</li>
+        </ul>
+        <p class="mono soft tools-h">tools I use</p>
+        <ul class="tools">
+          <li><span>Adobe Illustrator</span><span class="soft">logos, mascots &amp; print</span></li>
+          <li><span>Adobe Photoshop</span><span class="soft">social media &amp; mockups</span></li>
+          <li><span>Adobe Lightroom</span><span class="soft">photo editing</span></li>
+          <li><span>Camera</span><span class="soft">event &amp; product photography</span></li><!-- EDIT: add your camera model if you like -->
         </ul>
       </div>
     </div>
@@ -572,7 +589,7 @@
     h.setAttribute('aria-label', h.textContent.trim());
     h.innerHTML = h.textContent.trim().split(' ').map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
     gsap.from('#headline .w', { y: 40, opacity: 0, filter: 'blur(14px)', duration: 1.1, ease: 'power3.out', stagger: 0.07, delay: 0.15 });
-    gsap.from('.hero .kicker, .hero .results li, .hero .actions', { y: 16, opacity: 0, filter: 'blur(8px)', duration: 0.8, stagger: 0.07, delay: 0.55 });
+    gsap.from('.hero .kicker, .hero .results li, .hero .actions, .hero .tool-row', { y: 16, opacity: 0, filter: 'blur(8px)', duration: 0.8, stagger: 0.07, delay: 0.55 });
     gsap.from('.mosaic .tile', { scale: 0.85, opacity: 0, filter: 'blur(12px)', duration: 1, ease: 'power3.out', stagger: 0.1, delay: 0.3 });
 
     // hero images float, and lean towards the mouse
