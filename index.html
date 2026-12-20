@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: your name + description (shows in Google and link previews) -->
+<title>Satya Bayu — graphic designer</title>
+<meta name="description" content="Graphic designer and photographer: brand identities, mascots, packaging, social media, event and product photography.">
+<meta property="og:title" content="Satya Bayu — graphic designer">
+<meta property="og:description" content="Brand identities, mascots, packaging, social media and product photography.">
+<meta property="og:image" content="img/1005-logo.jpg">
+<meta name="theme-color" content="#F2EFE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2EFE8; --ink:#141412; --o1:#FF5A4E; --o2:#F5C84C; --o3:#6F7CFF;
+    --line:color-mix(in srgb,var(--ink) 18%,transparent);
+    --soft:color-mix(in srgb,var(--ink) 65%,var(--bg));
+    --glass:color-mix(in srgb,var(--bg) 45%,transparent);
+    --wrap:min(1320px, 100% - 2*clamp(20px,4vw,56px));
+    --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:90px}
+  html.no-lenis{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  .wrap{width:var(--wrap);margin-inline:auto;position:relative}
+  .mono{font-family:var(--mono);font-size:13px;letter-spacing:.03em;text-transform:uppercase}
+  .soft{color:var(--soft)}
+  .skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100}
+  .skip:focus{top:12px}
+  :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+  /* ambient layer: drifting colour glows + film grain */
+  .orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;width:62vmax;aspect-ratio:1;border-radius:50%;opacity:.55;will-change:transform}
+  .orb:nth-child(1){background:radial-gradient(circle,var(--o1) 0%,transparent 65%);left:-18vmax;top:-20vmax}
+  .orb:nth-child(2){background:radial-gradient(circle,var(--o2) 0%,transparent 65%);right:-22vmax;top:10vh}
+  .orb:nth-child(3){background:radial-gradient(circle,var(--o3) 0%,transparent 65%);left:20vw;bottom:-34vmax}
+  .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(4) infinite}
+  @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+
+  /* glass */
+  .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 10px 40px -20px rgba(0,0,0,.35)}
+
+  /* buttons + links */
+  .btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);
+       font:500 16px var(--sans);text-decoration:none;cursor:pointer;background:transparent;color:var(--ink);transition:background .25s,color .25s}
+  .btn--solid{background:var(--ink);color:var(--bg)}
+  .btn:not(.btn--solid):hover{background:var(--ink);color:var(--bg)}
+  .btn:active{scale:.96}
+  .ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+  .ul:hover{background-size:100% 1.5px}
+
+  /* floating glass header */
+  header{position:fixed;inset:12px 0 auto;z-index:50}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 10px 0 22px;border-radius:999px}
+  .logo{font-weight:600;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+  nav ul{display:flex;gap:30px;list-style:none}
+  nav a{text-decoration:none}
+  .bar .btn{min-height:44px}
+  .menu-btn{display:none;background:none;border:0;font:500 16px var(--sans);min-height:44px;padding:0 14px;cursor:pointer;color:var(--ink)}
+  .progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+
+  main > section{min-height:100svh;display:grid;align-items:center;padding:120px 0 72px;position:relative}
+
+  /* hero */
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+  .hero .kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2BC46B;box-shadow:0 0 0 0 #2BC46B;animation:ping 2s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{font-weight:500;font-size:clamp(44px,6.4vw,100px);line-height:.95;letter-spacing:-.045em;margin:22px 0 28px}
+  h1 .w{display:inline-block}
+  .results{list-style:none;display:grid;gap:8px;margin-bottom:32px;font-size:18px}
+  .results li::before{content:"->";font-family:var(--mono);margin-right:12px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px;aspect-ratio:1}
+  .mosaic .tile:nth-child(2),.mosaic .tile:nth-child(4){translate:0 28px}
+
+  /* tiles */
+  .tile{position:relative;overflow:hidden;border-radius:var(--r);background:color-mix(in srgb,var(--ink) 7%,transparent);cursor:zoom-in;
+        box-shadow:0 24px 60px -30px rgba(0,0,0,.45)}
+  .tile img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover img{transform:scale(1.04)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+        transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .tile:hover::after{transform:translateX(120%)}
+  .tile.fit img{object-fit:contain;padding:6%}
+  .tile.wiggle:hover img{animation:wiggle .8s ease-in-out}
+  @keyframes wiggle{0%,100%{transform:rotate(0) scale(1.04)}25%{transform:rotate(-7deg) scale(1.06)}50%{transform:rotate(6deg) scale(1.06)}75%{transform:rotate(-3deg) scale(1.05)}}
+
+  /* ticker */
+  .ticker{overflow:hidden;padding:22px 0;border-block:1px solid var(--line);white-space:nowrap}
+  .ticker .track{display:inline-flex;animation:tick 32s linear infinite}
+  .ticker:hover .track{animation-play-state:paused}
+  .ticker span{font-size:clamp(28px,4vw,56px);letter-spacing:-.03em;padding-right:.6em}
+  .ticker span.s{color:var(--o1)}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* intro + filters */
+  .intro{min-height:auto!important;padding-bottom:0!important}
+  h2{font-weight:500;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.035em}
+  .intro .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:999px}
+  .filters button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--ink);
+     font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:background .25s,color .25s}
+  .filters button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+  /* projects */
+  .project{overflow:hidden}
+  .project[hidden]{display:none}
+  .bignum{position:absolute;right:-2vw;top:50%;translate:0 -50%;font-weight:600;font-size:clamp(220px,34vw,520px);line-height:1;letter-spacing:-.06em;
+     color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 16%,transparent);pointer-events:none;user-select:none}
+  .project .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:center}
+  .meta{padding:clamp(24px,3vw,40px);border-radius:24px}
+  .project h3{font-weight:500;font-size:clamp(40px,5vw,76px);line-height:.95;letter-spacing:-.04em;margin:14px 0 20px}
+  .project p.desc{font-size:19px;max-width:34ch;margin-bottom:24px}
+  .made{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .made li{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.03em}
+  .gal{columns:var(--cols,2);column-gap:14px}
+  .gal > .tile{break-inside:avoid;margin-bottom:14px}
+  .gal .tile img{height:auto}
+  .gal.grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:14px;columns:auto}
+  .gal.grid > .tile{margin:0}
+  .gal .tile.span{grid-column:1 / -1}
+  .gal .tile.span2{grid-column:span 2;aspect-ratio:2/1}
+  .gal .tile.sq{aspect-ratio:1}
+  .gal .tile.sq img,.gal .tile.fit img{height:100%}
+  .gal .tile.fit,.mosaic .tile.fit{background:#fff}
+  .gal.bento .tile.big{grid-column:span 2;grid-row:span 2}
+  .gal.bento .tile.ph{aspect-ratio:3/2}
+  .gal.bento .tile img{height:100%}
+  .gal.row{display:flex;gap:14px;columns:auto}
+  .gal.row > .tile{flex:var(--ar) 1 0;margin:0}
+  .project.wide .wrap{grid-template-columns:1fr;gap:40px}
+  .project.wide .meta{max-width:760px}
+  .project.wide .bignum{top:120px;translate:0 0}
+
+  /* about + contact */
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+  .lead{font-size:clamp(22px,2.2vw,30px);line-height:1.3;letter-spacing:-.015em}
+  .about .card{padding:clamp(24px,3vw,40px);border-radius:24px}
+  .about ul{list-style:none;margin-top:12px}
+  .about li{padding:14px 0;border-bottom:1px solid var(--line)}
+  .about li:last-child{border:0}
+  .close{overflow:hidden}
+  .close > div{min-width:0;width:100%}
+  .close .big{white-space:nowrap;font-weight:500;font-size:clamp(72px,13vw,220px);line-height:1;letter-spacing:-.05em;margin-bottom:48px}
+  .close .big .track{display:inline-flex;animation:tick 22s linear infinite}
+  .close .big span{padding-right:.35em}
+  .close .big .s{color:var(--o1)}
+  footer{padding:28px 0 36px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer ul{display:flex;gap:24px;list-style:none;flex-wrap:wrap;align-items:center}
+  footer a{display:inline-block;padding:10px 0}
+  .pause{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 12px var(--mono);text-transform:uppercase;cursor:pointer}
+  html.paused .orb, html.paused .track, html.paused .grain, html.paused .dot{animation-play-state:paused!important}
+
+  /* custom cursor (mouse only) */
+  .cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;
+     background:color-mix(in srgb,var(--ink) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bg);
+     display:grid;place-items:center;font:500 13px var(--mono);text-transform:uppercase;transform:scale(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .cursor.on{transform:scale(1)}
+  @media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+  /* lightbox */
+  dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1200px);max-height:90vh;margin:auto}
+  dialog::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  dialog img{width:auto;height:auto;max-width:min(92vw,1200px);max-height:86vh;object-fit:contain;border-radius:12px}
+  dialog .lb-nav{top:50%;right:auto;left:16px;translate:0 -50%;width:52px;padding:0;font-size:20px}
+  dialog .lb-next{left:auto;right:16px}
+  dialog .lb-count{position:fixed;bottom:18px;left:50%;translate:-50% 0;color:#fff}
+  dialog button{position:fixed;top:16px;right:16px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#111;font:500 14px var(--mono);cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap,.project .wrap,.about .wrap{grid-template-columns:1fr}
+    .mosaic{aspect-ratio:auto;grid-template-columns:repeat(4,1fr)}
+    .mosaic .tile{aspect-ratio:1}
+    .mosaic .tile:nth-child(2),.mosaic .tile:nth-child(4){translate:0 14px}
+    .gal{columns:min(var(--cols),2)}
+    .gal.grid{grid-template-columns:repeat(min(var(--cols),2),1fr)}
+    .bignum{top:110px;translate:0 0}
+  }
+  @media (max-width:760px){
+    nav,.bar > .btn{display:none}
+    .menu-btn{display:block}
+    nav.open{display:block;position:fixed;inset:88px 12px auto;border-radius:24px;padding:24px;background:var(--glass);
+      backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line)}
+    nav.open ul{flex-direction:column;gap:4px}
+    nav.open a{font-size:36px;letter-spacing:-.03em;display:block;padding:6px 0}
+    header .wrap{width:calc(100% - 24px)}
+    .actions .btn{flex:1;justify-content:center}
+    .mosaic{grid-template-columns:1fr 1fr}
+    main > section{min-height:auto;padding:100px 0 56px}
+    .hero{min-height:100svh!important}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="orbs" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar glass">
+    <a class="logo" href="#top">Satya Bayu.</a><!-- EDIT: your name -->
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a class="ul" href="#work">work.</a></li>
+        <li><a class="ul" href="#about">about.</a></li>
+        <li><a class="ul" href="#contact">contact.</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid mag" href="mailto:satria.bayu1@gmail.com">say hello</a><!-- EDIT: your email -->
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- data-bg / data-ink = page colours while this section is on screen; data-orbs = the three glow colours -->
+  <section class="hero" id="top" data-bg="#F2EFE8" data-ink="#141412" data-orbs="#FF5A4E,#F5C84C,#6F7CFF">
+    <div class="wrap">
+      <div>
+        <p class="kicker glass mono"><span class="dot" aria-hidden="true"></span>graphic designer ☞ open for projects</p>
+        <h1 id="headline">Brands, feeds and photos with personality.</h1>
+        <ul class="results">
+          <li>logos, mascots and packaging for local brands</li>
+          <li>social media and event print for food, fashion and property</li>
+          <li>photography for runs, rides, gigs, food and products</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn--solid mag" href="#work">see work</a>
+          <a class="btn mag" href="mailto:satria.bayu1@gmail.com">say hello</a>
+        </div>
+      </div>
+      <div class="mosaic">
+        <div class="tile fit wiggle" data-depth="1.2"><img src="img/1005-mascot.jpg" alt="10/05 Socks mascot" width="2000" height="2000" data-view></div>
+        <div class="tile" data-depth="-.8"><img src="img/pedal-3.jpg" alt="Pedal &amp; Sip riders at sunset" width="2000" height="1500" data-view></div>
+        <div class="tile" data-depth="-1"><img src="img/gabon-bowls.jpg" alt="Gabon ramen bowl packaging" width="2000" height="1273" data-view></div>
+        <div class="tile" data-depth=".9"><img src="img/himperra-feed-1.jpg" alt="Himperra Expo poster" width="1600" height="2000" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="logo ☞ mascot ☞ packaging ☞ social media ☞ event &amp; print ☞ event photo ☞ product photo">
+    <div class="track" aria-hidden="true">
+      <span>logo</span><span class="s">☞</span><span>mascot</span><span class="s">☞</span><span>packaging</span><span class="s">☞</span><span>social media</span><span class="s">☞</span><span>event &amp; print</span><span class="s">☞</span><span>event photo</span><span class="s">☞</span><span>product photo</span><span class="s">☞</span>
+      <span>logo</span><span class="s">☞</span><span>mascot</span><span class="s">☞</span><span>packaging</span><span class="s">☞</span><span>social media</span><span class="s">☞</span><span>event &amp; print</span><span class="s">☞</span><span>event photo</span><span class="s">☞</span><span>product photo</span><span class="s">☞</span>
+    </div>
+  </div>
+
+  <section class="intro" id="work" data-bg="#F2EFE8" data-ink="#141412" data-orbs="#FF5A4E,#F5C84C,#6F7CFF">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="filters glass" role="group" aria-label="Filter projects">
+        <button aria-pressed="true" data-filter="all">all</button>
+        <button aria-pressed="false" data-filter="branding">branding</button>
+        <button aria-pressed="false" data-filter="social">social media</button>
+        <button aria-pressed="false" data-filter="print">event &amp; print</button>
+        <button aria-pressed="false" data-filter="photo">photography</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT: projects. data-tags = which filters show it. Web images live in /img (originals stay in /media). -->
+  <section class="project split" data-tags="branding" data-bg="#FFF6CC" data-ink="#1A1A1A" data-orbs="#FF4A5A,#FFB3B8,#F6D98B" aria-labelledby="p1">
+    <span class="bignum" aria-hidden="true">01</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">01 ☞ sock brand</p>
+        <h3 id="p1">10/05 Socks</h3>
+        <p class="desc">Logo and mascot for a sock brand with a playful, Japanese-inspired voice.</p>
+        <ul class="made"><li>logo</li><li>mascot</li></ul>
+      </div>
+      <div class="gal" style="--cols:2">
+        <div class="tile"><img src="img/1005-logo.jpg" alt="10/05 Socks logo with the sock mascot" width="2000" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile wiggle"><img src="img/1005-mascot.jpg" alt="10/05 Socks mascot" width="2000" height="2000" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="branding social" data-bg="#1A0F0E" data-ink="#F4EDE4" data-orbs="#D93A2B,#4A120C,#F2A516" aria-labelledby="p2">
+    <span class="bignum" aria-hidden="true">02</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">02 ☞ ramen restaurant</p>
+        <h3 id="p2">Gabon</h3>
+        <p class="desc">Brand, packaging and social media for a ramen restaurant, from cups and bowls to its grand opening posts.</p>
+        <ul class="made"><li>packaging</li><li>social media</li><li>banner</li></ul>
+      </div>
+      <div class="gal grid" style="--cols:3">
+        <div class="tile span"><img src="img/gabon-banner.jpg" alt="Gabon grand opening banner" width="2400" height="800" loading="lazy" decoding="async" data-view></div>
+        <div class="tile sq"><img src="img/gabon-bowls.jpg" alt="Gabon ramen bowl packaging" width="2000" height="1273" loading="lazy" decoding="async" data-view></div>
+        <div class="tile sq"><img src="img/gabon-cups.jpg" alt="Gabon drink cups" width="2000" height="1250" loading="lazy" decoding="async" data-view></div>
+        <div class="tile sq"><img src="img/gabon-feed.jpg" alt="Gabon Instagram feed" width="2000" height="2000" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="social print" data-bg="#C9A23A" data-ink="#17130A" data-orbs="#FFE7A0,#8A6510,#FFF5D6" aria-labelledby="p3">
+    <span class="bignum" aria-hidden="true">03</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">03 ☞ property expo</p>
+        <h3 id="p3">Himperra Expo 2026</h3>
+        <p class="desc">Social media, entrance gate and stage backdrop for a property expo in Solo.</p>
+        <ul class="made"><li>social media</li><li>gate</li><li>backdrop</li><li>banner</li></ul>
+      </div>
+      <div class="gal grid" style="--cols:4">
+        <div class="tile span2 fit"><img src="img/himperra-gate.jpg" alt="Himperra Expo entrance gate" width="2000" height="1200" loading="lazy" decoding="async" data-view></div>
+        <div class="tile span2 fit"><img src="img/himperra-backdrop.jpg" alt="Himperra Expo stage backdrop" width="2400" height="1029" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/himperra-feed-1.jpg" alt="Himperra Expo poster" width="1600" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/himperra-feed-2.jpg" alt="Himperra Expo poster" width="1600" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/himperra-feed-3.jpg" alt="Himperra Expo prize poster" width="1600" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/himperra-feed-4.jpg" alt="Himperra Expo event poster" width="1600" height="2000" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="photo" data-bg="#1E1813" data-ink="#F3E6D3" data-orbs="#F2A93B,#5A3A1E,#F7D08A" aria-labelledby="p4">
+    <span class="bignum" aria-hidden="true">04</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">04 ☞ ride event</p>
+        <h3 id="p4">Pedal &amp; Sip</h3>
+        <p class="desc">Photography for a group ride through the city at golden hour.</p>
+        <ul class="made"><li>event photo</li></ul>
+      </div>
+      <div class="gal" style="--cols:3">
+        <div class="tile"><img src="img/pedal-3.jpg" alt="Riders passing Museum Batik Yogyakarta at sunset" width="2000" height="1500" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/pedal-1.jpg" alt="Bicycle parked under trees" width="1125" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/pedal-4.jpg" alt="Group of riders on a city street" width="2000" height="1125" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/pedal-2.jpg" alt="Bicycles resting on a curb" width="2000" height="1500" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/pedal-5.jpg" alt="Riders under a flyover" width="2000" height="1500" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="branding" data-bg="#3E4DB0" data-ink="#F4F2EA" data-orbs="#7F91FF,#1B2470,#C3CBFF" aria-labelledby="p5">
+    <span class="bignum" aria-hidden="true">05</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">05 ☞ sock brand</p>
+        <h3 id="p5">Socktopus</h3>
+        <p class="desc">Logo, wordmark and product catalogue for a sock brand, built around an octopus mark.</p>
+        <ul class="made"><li>logo</li><li>wordmark</li><li>catalogue</li></ul>
+      </div>
+      <div class="gal grid" style="--cols:3">
+        <div class="tile sq fit"><img src="img/socktopus-logo.jpg" alt="Socktopus octopus logo" width="2000" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile sq"><img src="img/socktopus-retro.jpg" alt="Socktopus Harajuku Retro sock bundle" width="1000" height="1000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile sq"><img src="img/socktopus-ankle.jpg" alt="Socktopus Ankle Harajuku sock bundle" width="1000" height="1000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile sq"><img src="img/socktopus-skate.jpg" alt="Socktopus Skate Motif sock bundle" width="1000" height="1000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile span2 fit"><img src="img/socktopus-wordmark.jpg" alt="Socktopus wordmark" width="2400" height="552" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="photo" data-bg="#E4E2DA" data-ink="#161616" data-orbs="#9DB5B0,#D9C9A8,#7C8C8A" aria-labelledby="p6">
+    <span class="bignum" aria-hidden="true">06</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">06 ☞ community run</p>
+        <h3 id="p6">Ko.No × Parashit.sc</h3>
+        <p class="desc">Event photography for a community run by Ko.No and Parashit.sc.</p>
+        <ul class="made"><li>event photo</li></ul>
+      </div>
+      <div class="gal" style="--cols:3">
+        <div class="tile"><img src="img/kono-2.jpg" alt="Runner making a heart sign" width="2000" height="1333" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/kono-1.jpg" alt="Runners in black and white" width="900" height="1200" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/kono-4.jpg" alt="Runners on a city road" width="2000" height="1357" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/kono-5.jpg" alt="Runners waving at the camera" width="1536" height="1024" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/kono-7.jpg" alt="Runners after the run at Ko.No" width="2000" height="1986" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/kono-3.jpg" alt="Pack of runners on the road" width="2000" height="1421" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="photo" data-bg="#A63F3F" data-ink="#F6EFE6" data-orbs="#E8846B,#5E1E22,#F2B28C" aria-labelledby="p7">
+    <span class="bignum" aria-hidden="true">07</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">07 ☞ herbal drink</p>
+        <h3 id="p7">Denayu</h3>
+        <p class="desc">Product photography for a wedang herbal drink range, from raw spices and brewed tea to the finished gift boxes.</p>
+        <ul class="made"><li>product photo</li></ul>
+      </div>
+      <div class="gal grid bento" style="--cols:4">
+        <div class="tile big"><img src="img/denayu-range.jpg" alt="The full Denayu wedang range" width="2000" height="1333" loading="lazy" decoding="async" data-view></div>
+        <div class="tile ph"><img src="img/denayu-tea.jpg" alt="Three brewed wedang teas with their spices" width="2000" height="1333" loading="lazy" decoding="async" data-view></div>
+        <div class="tile ph"><img src="img/denayu-2.jpg" alt="Wedang gift box on leaves" width="2000" height="1333" loading="lazy" decoding="async" data-view></div>
+        <div class="tile ph"><img src="img/denayu-1.jpg" alt="Wedang gift box with spices" width="2000" height="1333" loading="lazy" decoding="async" data-view></div>
+        <div class="tile ph"><img src="img/denayu-3.jpg" alt="Spices on wooden spoons" width="2000" height="1333" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project wide" data-tags="branding print" data-bg="#DCE6F4" data-ink="#142A57" data-orbs="#7FA6F0,#FFFFFF,#F29A4A" aria-labelledby="p8">
+    <span class="bignum" aria-hidden="true">08</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">08 ☞ drinks kiosk</p>
+        <h3 id="p8">Kiskas</h3>
+        <p class="desc">Logo, menu boards and an X-banner for Kedai Kisah Kasih, a Thai tea and drinks kiosk. The mark is a leaf and a water drop.</p>
+        <ul class="made"><li>logo</li><li>menu</li><li>x-banner</li></ul>
+      </div>
+      <div class="gal row">
+        <div class="tile" style="background:#fff;--ar:1.027"><img src="img/kiskas-logo.jpg" alt="Kiskas logo and its meaning" width="842" height="820" loading="lazy" decoding="async" data-view></div>
+        <div class="tile" style="--ar:0.375"><img src="img/kiskas-banner.jpg" alt="Kiskas X-banner" width="750" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile" style="--ar:0.707"><img src="img/kiskas-menu-1.jpg" alt="Kiskas menu, portrait" width="1414" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile" style="--ar:1.414"><img src="img/kiskas-menu-2.jpg" alt="Kiskas menu, landscape" width="2000" height="1414" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project split" data-tags="photo" data-bg="#EDEDEA" data-ink="#111111" data-orbs="#BDBDB8,#8A8A86,#F5F5F0" aria-labelledby="p9">
+    <span class="bignum" aria-hidden="true">09</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">09 ☞ run event</p>
+        <h3 id="p9">Northauss Pace &amp; Pour</h3>
+        <p class="desc">Photography for the Pace &amp; Pour run, shot in black and white.</p>
+        <ul class="made"><li>event photo</li></ul>
+      </div>
+      <div class="gal" style="--cols:2">
+        <div class="tile"><img src="img/northauss-1.jpg" alt="Runner smiling with peace signs" width="2000" height="1500" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/northauss-3.jpg" alt="Runner portrait with motion blur" width="1200" height="1500" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/northauss-2.jpg" alt="Runner at dawn" width="1200" height="1500" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project split" data-tags="social" data-bg="#F2A516" data-ink="#141414" data-orbs="#FFD36B,#E0521F,#FFF0C2" aria-labelledby="p10">
+    <span class="bignum" aria-hidden="true">10</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">10 ☞ clothing maker</p>
+        <h3 id="p10">Prema Konveksi</h3>
+        <p class="desc">Social media for a clothing manufacturer: brand posts, a company profile and national holiday greetings.</p>
+        <ul class="made"><li>social media</li></ul>
+      </div>
+      <div class="gal" style="--cols:2">
+        <div class="tile"><img src="img/prema-1.jpg" alt="Prema Konveksi brand post" width="2000" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/prema-2.jpg" alt="Prema Konveksi company profile" width="2000" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/prema-3.jpg" alt="Idul Adha greeting post" width="1000" height="1000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/prema-4.jpg" alt="Pancasila day greeting post" width="1000" height="1000" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+  <section class="project wide" data-tags="photo social" data-bg="#0E1A2B" data-ink="#EEF3F8" data-orbs="#2EA8E0,#1B3FA0,#FF5FA2" aria-labelledby="p11">
+    <span class="bignum" aria-hidden="true">11</span>
+    <div class="wrap">
+      <div class="meta glass">
+        <p class="mono soft">11 ☞ personal work</p>
+        <h3 id="p11">Food &amp; stage</h3>
+        <p class="desc">Personal projects: styled food photography with menu callouts, and live music shot from the front of the stage.</p>
+        <ul class="made"><li>food photo</li><li>social media</li><li>concert photo</li></ul>
+      </div>
+      <div class="gal" style="--cols:3">
+        <div class="tile"><img src="img/stage-1.jpg" alt="Bassist performing under blue stage lights" width="1333" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/food-1.jpg" alt="Sambal Matah dish with ingredient callouts" width="914" height="916" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/food-2.jpg" alt="Sate Maranggi plate with callouts" width="912" height="910" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/stage-2.jpg" alt="Two singers performing under a purple spotlight" width="1333" height="2000" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/food-3.jpg" alt="Cafe latte with latte art" width="912" height="912" loading="lazy" decoding="async" data-view></div>
+        <div class="tile"><img src="img/stage-3.jpg" alt="Three singers on stage" width="1080" height="1920" loading="lazy" decoding="async" data-view></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" data-bg="#F2EFE8" data-ink="#141412" data-orbs="#FFB3A8,#F5E1A0,#B9C3FF" aria-labelledby="about-h">
+    <div class="wrap">
+      <div>
+        <h2 id="about-h" style="margin-bottom:32px">About me</h2>
+        <!-- EDIT: your own story -->
+        <p class="lead">I'm a graphic designer who helps local brands look as good as what they sell, from the first logo to the posts people scroll past every day.</p>
+      </div>
+      <div class="card glass">
+        <p class="mono soft">what I do</p>
+        <ul>
+          <li>Logo &amp; brand identity</li><li>Mascot design</li><li>Packaging</li>
+          <li>Social media design</li><li>Event &amp; print</li><li>Event &amp; product photography</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact" data-bg="#141412" data-ink="#F2EFE8" data-orbs="#FF4A5A,#3E4DB0,#F2A516" aria-labelledby="close-h">
+    <div>
+      <h2 id="close-h" class="big"><span class="track" aria-hidden="true">
+        <span>Got a project?</span><span class="s">☞</span><span>let's talk.</span><span class="s">☞</span>
+        <span>Got a project?</span><span class="s">☞</span><span>let's talk.</span><span class="s">☞</span>
+      </span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Got a project? Let's talk.</span></h2>
+      <div class="wrap actions">
+        <a class="btn btn--solid mag" href="mailto:satria.bayu1@gmail.com">email me</a><!-- EDIT -->
+        <a class="btn mag" href="https://wa.me/6281328874481" target="_blank" rel="noopener">WhatsApp me</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-bg="#141412" data-ink="#F2EFE8" data-orbs="#FF4A5A,#3E4DB0,#F2A516">
+  <div class="wrap">
+    <p class="mono soft">© <span id="yr"></span> Satya Bayu</p>
+    <ul><!-- EDIT: your links -->
+      <li><a class="ul" href="https://www.instagram.com/">Instagram</a></li>
+      <li><a class="ul" href="https://www.linkedin.com/in/satya-bayu-6b295321a" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><button class="pause" aria-pressed="false">pause motion</button></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true">view</div>
+<dialog id="lb" aria-label="Image preview"><img alt=""><button type="button" class="lb-close">close ✕</button><button type="button" class="lb-nav lb-prev" aria-label="Previous image">←</button><button type="button" class="lb-nav lb-next" aria-label="Next image">→</button><p class="lb-count mono"></p></dialog>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  gsap.registerPlugin(ScrollTrigger);
+  const loops = []; // endless motion, stopped by the pause button
+
+  // smooth scroll
+  let lenis = null;
+  if (!calm) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); }
+    }));
+  } else root.classList.add('no-lenis');
+
+  // page + glow colours follow the section in view
+  const setTheme = s => {
+    const [o1, o2, o3] = s.dataset.orbs.split(',');
+    gsap.to(root, { '--bg': s.dataset.bg, '--ink': s.dataset.ink, '--o1': o1, '--o2': o2, '--o3': o3,
+      duration: calm ? 0 : 0.9, ease: 'power2.out', overwrite: true });
+    document.querySelector('meta[name=theme-color]').content = s.dataset.bg;
+  };
+  document.querySelectorAll('main > section, footer').forEach(s => ScrollTrigger.create({
+    trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: self => self.isActive && setTheme(s)
+  }));
+
+  // scroll progress bar
+  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  if (!calm) {
+    // glows drift around forever
+    document.querySelectorAll('.orb').forEach((o, i) => loops.push(gsap.to(o, {
+      x: 'random(-25,25)vw', y: 'random(-20,20)vh', scale: 'random(.8,1.25)',
+      duration: 'random(9,14)', ease: 'sine.inOut', repeat: -1, yoyo: true, repeatRefresh: true, delay: i
+    })));
+
+    // headline: words rise out of a blur
+    const h = document.getElementById('headline');
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = h.textContent.trim().split(' ').map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+    gsap.from('#headline .w', { y: 40, opacity: 0, filter: 'blur(14px)', duration: 1.1, ease: 'power3.out', stagger: 0.07, delay: 0.15 });
+    gsap.from('.hero .kicker, .hero .results li, .hero .actions', { y: 16, opacity: 0, filter: 'blur(8px)', duration: 0.8, stagger: 0.07, delay: 0.55 });
+    gsap.from('.mosaic .tile', { scale: 0.85, opacity: 0, filter: 'blur(12px)', duration: 1, ease: 'power3.out', stagger: 0.1, delay: 0.3 });
+
+    // hero images float, and lean towards the mouse
+    document.querySelectorAll('.mosaic .tile').forEach((t, i) => loops.push(gsap.to(t, {
+      yPercent: i % 2 ? 4 : -4, rotation: i % 2 ? 1.2 : -1.2, duration: 3 + i * 0.4, ease: 'sine.inOut', repeat: -1, yoyo: true
+    })));
+    if (mouse) {
+      const tiles = [...document.querySelectorAll('.mosaic .tile')].map(t => ({
+        d: +t.dataset.depth, x: gsap.quickTo(t, 'x', { duration: 0.8, ease: 'power3' }), y: gsap.quickTo(t, 'y', { duration: 0.8, ease: 'power3' })
+      }));
+      addEventListener('mousemove', e => {
+        const dx = e.clientX / innerWidth - 0.5, dy = e.clientY / innerHeight - 0.5;
+        tiles.forEach(t => { t.x(dx * 30 * t.d); t.y(dy * 30 * t.d); });
+      });
+    }
+
+    // projects: blur-in text, wipe-in images, parallax depth, drifting number
+    document.querySelectorAll('.project').forEach(p => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 70%', once: true } });
+      tl.from(p.querySelector('.meta'), { y: 40, opacity: 0, filter: 'blur(16px)', duration: 0.9, ease: 'power3.out' })
+        .from(p.querySelectorAll('.meta > *'), { y: 20, opacity: 0, filter: 'blur(8px)', duration: 0.6, stagger: 0.06 }, 0.15)
+        .from(p.querySelectorAll('.tile'), { clipPath: 'inset(100% 0 0 0 round 16px)', y: 60, duration: 1.1, ease: 'power4.out', stagger: 0.09 }, 0.1);
+      const st = { trigger: p, start: 'top bottom', end: 'bottom top', scrub: 0.6 };
+      gsap.fromTo(p.querySelector('.gal'), { y: 70 }, { y: -70, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(p.querySelector('.meta'), { y: 30 }, { y: -30, ease: 'none', scrollTrigger: st });
+      gsap.fromTo(p.querySelector('.bignum'), { xPercent: 12 }, { xPercent: -18, ease: 'none', scrollTrigger: st });
+    });
+    gsap.from('.about .wrap > *', { y: 40, opacity: 0, filter: 'blur(12px)', duration: 1, stagger: 0.12, scrollTrigger: { trigger: '.about', start: 'top 70%', once: true } });
+
+    // ticker speeds up with scroll speed
+    if (lenis) lenis.on('scroll', ({ velocity }) => {
+      gsap.to('.ticker .track, .close .big .track', { skewX: gsap.utils.clamp(-8, 8, velocity * -0.4), duration: 0.4, overwrite: true });
+    });
+
+    if (mouse) {
+      // cursor
+      const c = document.querySelector('.cursor');
+      const cx = gsap.quickTo(c, 'x', { duration: 0.35, ease: 'power3' }), cy = gsap.quickTo(c, 'y', { duration: 0.35, ease: 'power3' });
+      addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); });
+      document.querySelectorAll('.tile').forEach(t => {
+        t.addEventListener('mouseenter', () => c.classList.add('on'));
+        t.addEventListener('mouseleave', () => c.classList.remove('on'));
+      });
+      // magnetic buttons
+      document.querySelectorAll('.mag').forEach(b => {
+        const bx = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'elastic.out(1,0.4)' }), by = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'elastic.out(1,0.4)' });
+        b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); bx((e.clientX - r.left - r.width / 2) * 0.35); by((e.clientY - r.top - r.height / 2) * 0.35); });
+        b.addEventListener('mouseleave', () => { bx(0); by(0); });
+      });
+    }
+  }
+
+  // pause all endless motion
+  const pb = document.querySelector('.pause');
+  pb.addEventListener('click', () => {
+    const on = root.classList.toggle('paused');
+    pb.setAttribute('aria-pressed', on); pb.textContent = on ? 'play motion' : 'pause motion';
+    loops.forEach(l => on ? l.pause() : l.resume());
+  });
+
+  // filter
+  const btns = document.querySelectorAll('[data-filter]');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.project').forEach(p => {
+      p.hidden = b.dataset.filter !== 'all' && !p.dataset.tags.split(' ').includes(b.dataset.filter);
+      if (!p.hidden) gsap.set(p.querySelectorAll('.tile, .meta, .meta > *'), { clearProps: 'opacity,filter,clipPath' });
+    });
+    ScrollTrigger.refresh();
+  }));
+
+  // lightbox: arrows move through the same project's images
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.lb-count');
+  let set = [], at = 0;
+  const show = i => {
+    at = (i + set.length) % set.length; lbImg.src = set[at].src; lbImg.alt = set[at].alt;
+    lbCount.textContent = set.length > 1 ? `${at + 1} / ${set.length}` : '';
+    lb.querySelectorAll('.lb-nav').forEach(b => b.hidden = set.length < 2);
+    if (!calm) gsap.fromTo(lbImg, { scale: 0.94, opacity: 0, filter: 'blur(10px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.45, ease: 'power3.out' });
+  };
+  document.querySelectorAll('[data-view]').forEach(img => img.closest('.tile').addEventListener('click', () => {
+    set = [...img.closest('.gal, .mosaic').querySelectorAll('[data-view]')]; show(set.indexOf(img));
+    lb.showModal(); lenis?.stop();
+  }));
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => e.target === lb && lb.close());
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  lb.addEventListener('close', () => lenis?.start());
+
+  // mobile menu
+  const nav = document.getElementById('nav'), mb = document.querySelector('.menu-btn');
+  const setMenu = o => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'close' : 'menu'; };
+  mb.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => e.target.closest('a') && setMenu(false));
+  addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
+</script>
+</body>
+</html>
