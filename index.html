@@ -171,6 +171,15 @@
   .pause{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 12px var(--mono);text-transform:uppercase;cursor:pointer}
   html.paused .orb, html.paused .track, html.paused .grain, html.paused .dot{animation-play-state:paused!important}
 
+  /* desktop sizes for the tickers and contact (phones keep their own sizes below) */
+  @media (min-width:761px){
+    .ticker span{font-size:clamp(26px,2.8vw,40px)}
+    .close{min-height:80svh!important}
+    .close .big{font-size:clamp(56px,7.5vw,120px);margin-bottom:44px}
+    .close .actions{gap:16px}
+    .close .btn{min-height:64px;padding:0 34px;font-size:19px}
+  }
+
   /* custom cursor (mouse only) */
   .cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;
      background:color-mix(in srgb,var(--ink) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bg);
